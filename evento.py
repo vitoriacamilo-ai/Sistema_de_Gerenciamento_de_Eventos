@@ -1,6 +1,6 @@
 #projeto softex - sistema de gerenciamento de eventos
 #alunos: Andrei, Luana , Vitória Camilo
-
+#professora : ana carla 
 
 
 class evento:
