@@ -1,6 +1,6 @@
 #projeto softex - sistema de gerenciamento de eventos
 #alunos: Andrei, Luana , Vitória Camilo
-#professora : Ana Carla 
+#professora : Ana Clara
 
 # Vitória - Importa a classe date e datetime para trabalhar com datas e validações.
 from datetime import date, datetime
