@@ -51,7 +51,7 @@ class SistemaEventos:
                 return
         print("Evento não encontrado.")
 
-    # Salva todos os dados dos eventos e participantes em um arquivo JSON
+    # Salva todos os dados dos eventos e participantes
     def salvar_dados(self):
         dados = []
         for evento in self.__eventos:
@@ -66,3 +66,8 @@ class SistemaEventos:
                 "tipo": tipo,
                 "participantes": participantes
             })
+         # Grava os dados no arquivo eventos.json
+        with open("eventos.json", "w") as f:
+            json.dump(dados, f, indent=4)
+        print("Dados salvos com sucesso.")
+        

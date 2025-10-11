@@ -17,7 +17,7 @@ class Participante:
     @property
     def presente (self):
         return self.__evento_inscrito
-    #listar evento 
+    
     
 
         
