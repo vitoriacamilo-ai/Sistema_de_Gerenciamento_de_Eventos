@@ -92,10 +92,6 @@ class Evento:
 
     # --- Métodos Funcionais ---
     
-    # Vitória - Método para adicionar um participante à lista (usado na Inscrição).
-    def adicionar_participante(self, participante):
-        # A lógica completa de "Não lotado" e "Email único" será na classe SistemaEventos.
-        self.__participantes.append(participante)
     
     # Vitória - Método (Polimorfismo) para mostrar detalhes gerais. Será sobrescrito.
     def detalhes(self):
