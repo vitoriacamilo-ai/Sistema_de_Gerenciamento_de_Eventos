@@ -43,28 +43,30 @@ from datetime import date, datetime
 # ----------------- PARTICIPANTE -----------------
 class Participante:
     def __init__(self, nome, email, evento_inscrito=None):
+        # Inicializa o participante com nome, email e evento inscrito
         self.__nome = nome
         self.__email = email
         self.__evento_inscrito = evento_inscrito
-        self.checkin = False
+        self.checkin = False  # Controle de presença (check-in)
 
     @property
     def nome(self):
-        return self.__nome
+        return self.__nome  # Retorna o nome do participante
 
     @property
     def email(self):
-        return self.__email
+        return self.__email  # Retorna o email do participante
 
     @property
     def evento_inscrito(self):
-        return self.__evento_inscrito
+        return self.__evento_inscrito  # Retorna o evento em que o participante está inscrito
 
     @evento_inscrito.setter
     def evento_inscrito(self, evento):
-        self.__evento_inscrito = evento
+        self.__evento_inscrito = evento  # Define/atualiza o evento inscrito
 
     def to_dict(self):
+        # Converte o participante em dicionário para salvar em JSON
         return {
             "nome": self.__nome,
             "email": self.__email,
@@ -73,6 +75,7 @@ class Participante:
 
     @staticmethod
     def from_dict(dados):
+        # Cria um participante a partir de um dicionário (JSON)
         p = Participante(dados["nome"], dados["email"])
         p.checkin = dados.get("checkin", False)
         return p
@@ -81,15 +84,17 @@ class Participante:
 # ----------------- EVENTO -----------------
 class Evento:
     def __init__(self, nome, data, local, capacidade_maxima, categoria, preco_ingresso):
+        # Inicializa um evento com nome, data, local, capacidade, categoria e preço
         self.__nome = nome
         self.__local = local
         self.__categoria = categoria
         self.__preco_ingresso = preco_ingresso
-        self.__participantes = []
-        self.__data = self._validar_data(data)
-        self.__capacidade_maxima = self._validar_capacidade(capacidade_maxima)
+        self.__participantes = []  # Lista para armazenar participantes
+        self.__data = self._validar_data(data)  # Valida a data do evento
+        self.__capacidade_maxima = self._validar_capacidade(capacidade_maxima)  # Valida capacidade
 
     def _validar_data(self, data_str):
+        # Valida se a data do evento está no formato correto e não é anterior ao dia atual
         try:
             data_evento = datetime.strptime(data_str, '%d/%m/%Y').date()
             if data_evento < date.today():
@@ -99,10 +104,12 @@ class Evento:
             raise ValueError(f"Erro de Data: {e}")
 
     def _validar_capacidade(self, capacidade):
+        # Valida se a capacidade é um número inteiro positivo
         if not isinstance(capacidade, int) or capacidade <= 0:
             raise ValueError("A capacidade máxima deve ser um número inteiro e positivo.")
         return capacidade
 
+    # ----------------- GETTERS E SETTERS -----------------
     @property
     def nome(self):
         return self.__nome
@@ -138,7 +145,9 @@ class Evento:
     def participantes(self):
         return self.__participantes
 
+    # ----------------- MÉTODOS PRINCIPAIS -----------------
     def detalhes(self):
+        # Retorna informações detalhadas do evento
         return (f"--- Detalhes do Evento ---\n"
                 f"Nome: {self.__nome}\n"
                 f"Data: {self.__data.strftime('%d/%m/%Y')}\n"
@@ -163,6 +172,7 @@ class Evento:
         return self.__capacidade_maxima - len(self.__participantes)
 
     def adicionar_participante(self, participante):
+        # Adiciona participante se ainda houver vagas
         if len(self.__participantes) >= self.__capacidade_maxima:
             return False, "Evento lotado."
         self.__participantes.append(participante)
@@ -170,6 +180,7 @@ class Evento:
         return True, "Participante adicionado com sucesso."
 
     def remover_participante(self, email):
+        # Remove participante pelo email
         for p in self.__participantes:
             if p.email == email:
                 self.__participantes.remove(p)
@@ -177,6 +188,7 @@ class Evento:
         return False
 
     def realizar_checkin(self, email):
+        # Marca presença do participante
         for p in self.__participantes:
             if p.email == email:
                 p.checkin = True
@@ -184,6 +196,7 @@ class Evento:
         return False
 
     def to_dict(self):
+        # Converte evento em dicionário para salvar em JSON
         return {
             "nome": self.__nome,
             "categoria": self.__categoria,
@@ -199,6 +212,7 @@ class Evento:
 # ----------------- WORKSHOP -----------------
 class Workshop(Evento):
     def __init__(self, nome, data, local, capacidade_maxima, categoria, preco_ingresso, material_necessario):
+        # Workshop herda de Evento e adiciona atributo material necessário
         super().__init__(nome, data, local, capacidade_maxima, categoria, preco_ingresso)
         self.__material_necessario = material_necessario
 
@@ -207,6 +221,7 @@ class Workshop(Evento):
         return self.__material_necessario
 
     def detalhes(self):
+        # Sobrescreve método detalhes para incluir tipo e material
         return f"{super().detalhes()}\nTipo: Workshop\nMaterial Necessário: {self.__material_necessario}"
 
     def to_dict(self):
@@ -219,6 +234,7 @@ class Workshop(Evento):
 # ----------------- PALESTRA -----------------
 class Palestra(Evento):
     def __init__(self, nome, data, local, capacidade_maxima, categoria, preco_ingresso, palestrante):
+        # Palestra herda de Evento e adiciona atributo palestrante
         super().__init__(nome, data, local, capacidade_maxima, categoria, preco_ingresso)
         self.__palestrante = palestrante
 
@@ -227,6 +243,7 @@ class Palestra(Evento):
         return self.__palestrante
 
     def detalhes(self):
+        # Sobrescreve método detalhes para incluir tipo e palestrante
         return f"{super().detalhes()}\nTipo: Palestra\nPalestrante: {self.__palestrante}"
 
     def to_dict(self):
@@ -239,12 +256,13 @@ class Palestra(Evento):
 # ----------------- SISTEMA -----------------
 class SistemaEventos:
     def __init__(self):
-        self.__eventos = []
+        self.__eventos = []  # Lista que armazena todos os eventos
 
     def adicionar_evento(self, evento):
-        self.__eventos.append(evento)
+        self.__eventos.append(evento)  # Adiciona um evento à lista
 
     def listar_eventos(self):
+        # Lista todos os eventos cadastrados
         if not self.__eventos:
             print("Nenhum evento cadastrado.")
             return
@@ -255,12 +273,15 @@ class SistemaEventos:
             print("-" * 40)
 
     def buscar_por_categoria(self, categoria):
+        # Retorna eventos filtrados por categoria
         return [e for e in self.__eventos if e.get_categoria().lower() == categoria.lower()]
 
     def buscar_por_data(self, data):
+        # Retorna eventos filtrados por data
         return [e for e in self.__eventos if e.get_data() == data]
 
     def cancelar_inscricao(self, email, nome_evento):
+        # Cancela inscrição de participante
         for evento in self.__eventos:
             if evento.get_nome() == nome_evento:
                 if evento.remover_participante(email):
@@ -269,6 +290,7 @@ class SistemaEventos:
         print("Participante não encontrado.")
 
     def checkin(self, email, nome_evento):
+        # Realiza check-in do participante
         for evento in self.__eventos:
             if evento.get_nome() == nome_evento:
                 if evento.realizar_checkin(email):
@@ -277,6 +299,7 @@ class SistemaEventos:
         print("Participante não encontrado para check-in.")
 
     def inscrever_participante(self, nome_evento, participante):
+        # Inscreve participante em um evento
         for evento in self.__eventos:
             if evento.get_nome() == nome_evento:
                 sucesso, msg = evento.adicionar_participante(participante)
@@ -285,12 +308,14 @@ class SistemaEventos:
         print("Evento não encontrado.")
 
     def salvar_dados(self, arquivo="eventos.json"):
+        # Salva todos os eventos em JSON
         dados = [e.to_dict() for e in self.__eventos]
         with open(arquivo, "w") as f:
             json.dump(dados, f, indent=4)
         print("Dados salvos com sucesso.")
 
     def carregar_dados(self, arquivo="eventos.json"):
+        # Carrega eventos de um arquivo JSON
         try:
             with open(arquivo, "r") as f:
                 dados = json.load(f)
@@ -360,9 +385,9 @@ def validar_preco(mensagem):
 
 
 # ----------------- MENU -----------------
-def menu():# Função Menu
-    sistema = SistemaEventos()# Lista de Sistema
-    sistema.carregar_dados()
+def menu():  # Função Menu principal do sistema
+    sistema = SistemaEventos()  # Instancia o sistema
+    sistema.carregar_dados()  # Carrega dados previamente salvos
 
     while True:
         print("\n--- Sistema de Gerenciamento de Eventos ---")
@@ -456,5 +481,7 @@ def menu():# Função Menu
             print(" Opção inválida!")
 
 
+# ----------------- PONTO DE ENTRADA -----------------
 if __name__ == "__main__":
-    menu()
+    menu()  # Executa o menu principal
+
