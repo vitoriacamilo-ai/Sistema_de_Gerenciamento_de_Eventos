@@ -1,11 +1,5 @@
 # Sistema_de_Gerenciamento_de_Eventos
-Sistema de Gerenciamento de Eventos em Python, utilizando POO, herança e polimorfismo. Permite cadastrar eventos (workshops, palestras), gerenciar inscrições e check-in, emitir relatórios de inscritos, vagas e receita, com persistência de dados e testes unitários.
-
-#  Sistema de Gerenciamento de Eventos
-
-Projeto desenvolvido para simular o controle de **eventos**, como workshops e palestras.  
-O sistema permite **cadastrar eventos**, **inscrever participantes**, **realizar check-ins**, e **salvar/carregar dados** em arquivo JSON.
-
+Sistema de Gerenciamento de Eventos em Python, utilizando POO, herança e polimorfismo. Permite cadastrar eventos (workshops, palestras), gerenciar inscrições e check-in, emitir relatórios de inscritos, vagas e receita, com persistência de dados e testes unitários, permitindo também o armazenamento de dados em arquivo JSON.
 ---
 
 ##  Funcionalidades
